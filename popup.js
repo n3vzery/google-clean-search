@@ -74,37 +74,11 @@ function renderCookieList() {
     }
 
     chrome.cookies.getAll({ url: 'https://www.google.com/search' }, (cookies) => {
-      const cleanCookies = [];
-      let hasNID = false;
-
-      for (const cookie of cookies) {
-        const name      = cookie.name;
-        const nameUpper = name.toUpperCase();
-
-        const isAccount =
-          ['SID', 'HSID', 'SSID', 'APISID', 'SAPISID', 'SIDCC'].includes(nameUpper) ||
-          nameUpper.includes('PSID') ||
-          nameUpper.includes('PAPISID');
-
-        if (isAccount) continue;
-
-        let value  = cookie.value;
-        let isFake = false;
-
-        if (name === 'NID') {
-          hasNID = true;
-          if (data.spoofNID !== false && data.fakeNID) {
-            value  = data.fakeNID;
-            isFake = true;
-          }
-        }
-
-        cleanCookies.push({ name, value, isFake });
-      }
-
-      if (!hasNID && data.spoofNID !== false && data.fakeNID) {
-        cleanCookies.push({ name: 'NID', value: data.fakeNID, isFake: true });
-      }
+      const { displayList: cleanCookies } = buildCleanCookieList(cookies, {
+        spoofNID: data.spoofNID,
+        fakeNID: data.fakeNID,
+        queryUrl: 'https://www.google.com/search',
+      });
 
       if (cleanCookies.length === 0) {
         cookiesList.replaceChildren();
@@ -228,14 +202,16 @@ btnRegen.addEventListener('click', regenNID);
 
 function regenNID() {
   chrome.runtime.sendMessage({ type: 'generateFakeNID' }, (res) => {
-    if (!res) return;
+    if (chrome.runtime.lastError || !res) return;
     chrome.storage.local.set({ fakeNID: res.nid, lastNIDRotation: Date.now() }, () => {
       nidPreview.textContent = res.nid.substring(0, 30) + '...';
       renderCookieList();
     });
 
     // Route through background so the suppress flag is set correctly
-    chrome.runtime.sendMessage({ type: 'setNIDCookie', nid: res.nid });
+    chrome.runtime.sendMessage({ type: 'setNIDCookie', nid: res.nid }, () => {
+      void chrome.runtime.lastError;
+    });
 
     chrome.alarms.clear('nid-rotation', () => {
       chrome.alarms.create('nid-rotation', {

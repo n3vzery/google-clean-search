@@ -34,7 +34,7 @@ Search Google privately while staying signed in. No logout required.
 
 ### Ungoogled Chromium (.crx)
 
-1. Download `google-clean-search-v4.1.crx` from [Releases](https://github.com/n3vzery/google-clean-search/releases).
+1. Download `google-clean-search-v4.2.1.crx` from [Releases](https://github.com/n3vzery/google-clean-search/releases).
 2. Open `chrome://extensions/`.
 3. Drag and drop the `.crx` file onto the extensions page.
 4. Click **Add extension** when prompted.
@@ -52,8 +52,8 @@ cd google-clean-search
 ```
 
 Output files go into `build/`:
-* `google-clean-search-v4.1.zip` for manual load unpacked
-* `google-clean-search-v4.1.crx` for ungoogled chromium
+* `google-clean-search-v4.2.1.zip` for manual load unpacked
+* `google-clean-search-v4.2.1.crx` for ungoogled chromium
 
 The first run generates a `google-clean-search.pem` key used to sign the CRX.
 Keep it if you want future updates to share the same extension ID.
@@ -93,7 +93,7 @@ GPL v3, see [LICENSE](LICENSE).
 
 ### Ungoogled Chromium (.crx)
 
-1. Скачайте файл `google-clean-search-v4.1.crx` из раздела [Releases](https://github.com/n3vzery/google-clean-search/releases).
+1. Скачайте файл `google-clean-search-v4.2.1.crx` из раздела [Releases](https://github.com/n3vzery/google-clean-search/releases).
 2. Откройте страницу `chrome://extensions/`.
 3. Перетащите файл `.crx` на страницу расширений.
 4. Подтвердите установку во всплывающем окне.
@@ -111,8 +111,8 @@ cd google-clean-search
 ```
 
 Файлы сборки сохраняются в папку `build/`:
-* `google-clean-search-v4.1.zip` для ручной установки распакованного расширения
-* `google-clean-search-v4.1.crx` для ungoogled chromium
+* `google-clean-search-v4.2.1.zip` для ручной установки распакованного расширения
+* `google-clean-search-v4.2.1.crx` для ungoogled chromium
 
 При первом запуске создается ключ `google-clean-search.pem` для подписи CRX. Сохраните его, если хотите, чтобы будущие обновления сохраняли тот же ID расширения.
 
@@ -150,7 +150,7 @@ GPL v3, подробности в файле [LICENSE](LICENSE).
 
 ### Ungoogled Chromium (.crx)
 
-1. 从 [Releases](https://github.com/n3vzery/google-clean-search/releases) 下载 `google-clean-search-v4.1.crx`。
+1. 从 [Releases](https://github.com/n3vzery/google-clean-search/releases) 下载 `google-clean-search-v4.2.1.crx`。
 2. 打开 `chrome://extensions/`。
 3. 将 `.crx` 文件拖放到该扩展管理页面中。
 4. 在提示时点击 **添加扩展程序**。
@@ -168,8 +168,8 @@ cd google-clean-search
 ```
 
 编译输出的文件位于 `build/` 目录下：
-* `google-clean-search-v4.1.zip` 适用于手动加载的解压包
-* `google-clean-search-v4.1.crx` 适用于 ungoogled chromium 浏览器
+* `google-clean-search-v4.2.1.zip` 适用于手动加载的解压包
+* `google-clean-search-v4.2.1.crx` 适用于 ungoogled chromium 浏览器
 
 首次运行打包脚本会生成一个 `google-clean-search.pem` 签名密钥文件。请妥善保存，以便后续更新版本时能维持相同的扩展 ID。
 
@@ -207,7 +207,7 @@ GPL v3 协议授权，详见 [LICENSE](LICENSE) 文件。
 
 ### Ungoogled Chromium (.crx)
 
-1. [Releases](https://github.com/n3vzery/google-clean-search/releases) से `google-clean-search-v4.1.crx` फ़ाइल डाउनलोड करें।
+1. [Releases](https://github.com/n3vzery/google-clean-search/releases) से `google-clean-search-v4.2.1.crx` फ़ाइल डाउनलोड करें।
 2. `chrome://extensions/` पेज खोलें।
 3. डाउनलोड की गई `.crx` फ़ाइल को ड्रैग करके इस पेज पर छोड़ें।
 4. पूछे जाने पर **Add extension** पर क्लिक करें।
@@ -225,8 +225,8 @@ cd google-clean-search
 ```
 
 तैयार फ़ाइलें `build/` फ़ोल्डर में मिलेंगी:
-* `google-clean-search-v4.1.zip` डेवलपर मोड में इस्तेमाल करने के लिए
-* `google-clean-search-v4.1.crx` ungoogled chromium ब्राउज़र के लिए
+* `google-clean-search-v4.2.1.zip` डेवलपर मोड में इस्तेमाल करने के लिए
+* `google-clean-search-v4.2.1.crx` ungoogled chromium ब्राउज़र के लिए
 
 पहली बार बिल्ड चलाने पर CRX साइन करने के लिए `google-clean-search.pem` फ़ाइल बनेगी। इसे संभाल कर रखें ताकि भविष्य के अपडेट में एक्सटेंशन ID न बदले।
 

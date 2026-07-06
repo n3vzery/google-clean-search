@@ -13,12 +13,14 @@ $version = (Get-Content (Join-Path $root 'manifest.json') | ConvertFrom-Json).ve
 $include = @(
     'manifest.json',
     'background.js',
+    'cookie-filter.js',
     'popup.html',
     'popup.js',
     'icon16.png',
     'icon48.png',
     'LICENSE',
-    'PRIVACY.md'
+    'PRIVACY.md',
+    'CHANGELOG.md'
 )
 
 Write-Host "Building Google Clean Search v$version" -ForegroundColor Cyan
